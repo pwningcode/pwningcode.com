@@ -15,7 +15,7 @@ const notes = all
   .slice(0, 4);
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', {
+  d.toLocaleDateString('en-US', { timeZone: 'UTC',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -23,14 +23,27 @@ const fmt = (d: Date) =>
 
 const projects = [
   {
-    name: 'Foreman',
+    name: 'PipeBrain',
     status: 'active dev',
     description:
-      "A Claude Code harness with remote control. Like Linear, except the tickets aren't tasks for humans, they're workflows orchestrated through a Claude Code instance running locally. Prompts and plans are not enough. Claude develops horizontally when left to its own devices. A harness with specialized agents and skills lets you develop in vertical slices across architecture with quick feedback loops.",
+      "PipeBrain is a work ledger for software built with AI agents. Requirements, issues, acceptance criteria and decisions all live in one place. Agents connect over MCP to see what to build, why it matters, and how “done” is judged, then report back to that same place. It's the human gate to agentic work",
+    image: {
+      src: '/projects/pipebrain.png',
+      width: 735,
+      height: 580,
+      alt: 'PipeBrain work view: issue list with verify, blocked and backlog filters, milestones, and a sidebar for requirements, decisions, content and secrets',
+    },
   },
   {
     name: 'DownBad',
-    status: 'beta soon',
+    status: 'downbad.app',
+    href: 'https://downbad.app/',
+    image: {
+      src: '/projects/downbad.png',
+      width: 680,
+      height: 890,
+      alt: 'DownBad findings for downbad.app: email security worth monitoring; SSL certificate, domain registration, DNS and three endpoints looking good',
+    },
     description:
       "24/7 uptime monitoring with more useful features, $50/year flat. Not per-monitor. Not per-site. Built because we wanted better monitoring for our own stuff. Monitoring shouldn't cost more than the hosting it monitors",
   },
@@ -187,13 +200,44 @@ const personSchema = {
                     <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
                       {p.name}
                     </span>
-                    <span class="text-xs text-teal-600 dark:text-teal-400">
-                      {p.status}
-                    </span>
+                    {p.href ? (
+                      <a
+                        href={p.href}
+                        class="cursor-pointer text-xs text-teal-600 hover:text-teal-500 dark:text-teal-400 dark:hover:text-teal-300"
+                      >
+                        {p.status}
+                      </a>
+                    ) : (
+                      <span class="text-xs text-teal-600 dark:text-teal-400">
+                        {p.status}
+                      </span>
+                    )}
                   </div>
                   <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                     {p.description}
                   </p>
+                  {p.image && (() => {
+                    const img = (
+                      <img
+                        src={p.image.src}
+                        alt={p.image.alt}
+                        width={p.image.width}
+                        height={p.image.height}
+                        loading="lazy"
+                        class="w-full rounded-lg border border-zinc-100 dark:border-zinc-700/40"
+                      />
+                    );
+                    return p.href ? (
+                      <a
+                        href={p.href}
+                        class="mt-3 block cursor-pointer transition hover:opacity-80"
+                      >
+                        {img}
+                      </a>
+                    ) : (
+                      <div class="mt-3">{img}</div>
+                    );
+                  })()}
                 </li>
               ))
             }

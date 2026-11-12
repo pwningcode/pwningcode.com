@@ -104,7 +104,7 @@ export function siteDefaultTemplate(): Node {
                 marginTop: 8,
               },
             },
-            'Solo developer building DownBad and Foreman.',
+            'Solo developer building DownBad and PipeBrain.',
           ),
         ],
       ),

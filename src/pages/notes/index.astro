@@ -14,7 +14,7 @@ const notes = all.sort(
 );
 
 const fmt = (d: Date) =>
-  d.toLocaleDateString('en-US', {
+  d.toLocaleDateString('en-US', { timeZone: 'UTC',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
