@@ -39,6 +39,7 @@ export function siteDefaultTemplate(): Node {
       style: {
         width: OG_WIDTH,
         height: OG_HEIGHT,
+        boxSizing: 'border-box',
         background: BG,
         display: 'flex',
         flexDirection: 'row',
@@ -243,6 +244,7 @@ export function noteTemplate(opts: { title: string; cover?: NoteCover; tags?: st
       style: {
         width: OG_WIDTH,
         height: OG_HEIGHT,
+        boxSizing: 'border-box',
         background: BG,
         display: 'flex',
         flexDirection: 'column',

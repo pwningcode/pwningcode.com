@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import satori, { type SatoriOptions } from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 
+// Resolved from the project root: Astro bundles this module into dist/ before
+// prerendering, so a path relative to import.meta.url no longer points at node_modules.
 const fontUrl = (pkg: string, file: string) =>
-  fileURLToPath(
-    new URL(`../../node_modules/${pkg}/files/${file}`, import.meta.url),
-  );
+  join(process.cwd(), 'node_modules', pkg, 'files', file);
 
 const fonts: SatoriOptions['fonts'] = [
   {
@@ -52,7 +52,7 @@ const fonts: SatoriOptions['fonts'] = [
 ];
 
 const markSvg = readFileSync(
-  fileURLToPath(new URL('../../public/PwningCodeWhite.svg', import.meta.url)),
+  join(process.cwd(), 'public', 'PwningCodeWhite.svg'),
   'utf8',
 );
 
