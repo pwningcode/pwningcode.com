@@ -8,6 +8,8 @@ cover:
   pull: "The agent that builds something is never the one that decides it works."
 ---
 
+![Diagram titled "The builder never grades its own work." Four steps: Plan, Build, Grade, Verify. Grade is highlighted and sees only the diff and the criteria. A failed grade loops back to Build. A shared ledger runs underneath.](/notes/builder-never-grades-its-own-work/header.png)
+
 Work went from weeks to hours. Speed was the easy part. Getting AI agents to ship work that actually works took one rule and a few blind agents.
 
 ## The one rule
@@ -76,6 +78,8 @@ I start work by typing a plain sentence: “Orchestrate work on” and an issue 
 5. **Grade.** The blind grader from the top of this post. Failures loop back to step 4.
 6. **Ship.** The full check suite runs green, then one commit and a pull request.
 7. **Stop at verify.** The session ends with a two-line report: the issue moved to verify, and anything that needs me. It also adds my manual steps to a checklist for the project, in the order I should do them.
+
+![Diagram titled "Only a fresh-context grader can pass a criterion." An orchestrator session runs eight steps, from reading the work context to handing off, and records claims, questions, criterion states and status in the Pipebrain ledger. Building can go to implementer sub-agents. The code-verifier sub-agent sees only the diff and criteria and returns a verdict with evidence. A failure loops back to the build step. At the end, a person does the manual checks and merges.](/notes/builder-never-grades-its-own-work/workflow.png)
 
 The part I’d copy first, even without our tooling: **the state lives in the record, not in the agent.** The claim, the branch, the questions, the criteria and the handoff notes are all written down outside the session. So killing a session is safe. The next one reads the record and picks up where the last one stopped.
 
